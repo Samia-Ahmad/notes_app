@@ -144,7 +144,19 @@ GlobalKey<FormState> formstate = GlobalKey<FormState>();
                         password: passwordController.text,
                       );
                     FirebaseAuth.instance.currentUser!.sendEmailVerification();
-                  Navigator.of(context).pushReplacementNamed("login");
+                     AwesomeDialog(
+                        context: context,
+                        dialogType: DialogType.info,
+                        animType: AnimType.rightSlide,
+                        title: 'Check Your Inbox',
+                        desc:
+                            'Please check your email and click the link to verify your account.',
+                        btnOkOnPress: () {
+                          
+                          Navigator.of(context).pushReplacementNamed("login");
+                        },    
+                      ).show();
+                  
                 } on FirebaseAuthException catch (e) {
                   if (e.code == 'weak-password') {
                     print('The password provided is too weak.');

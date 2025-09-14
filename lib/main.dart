@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:notes_app_flutter/home.dart';
 import 'package:notes_app_flutter/screens/auth/login.dart';
 import 'package:notes_app_flutter/screens/auth/signup.dart';
+import 'package:notes_app_flutter/screens/categories/add.dart';
 
 
 void main() async{
@@ -40,6 +41,19 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.grey[100],
+          titleTextStyle: TextStyle(
+            color: Colors.orangeAccent,
+            fontSize: 17,
+            fontWeight: FontWeight.bold,
+          ),
+          iconTheme: IconThemeData(
+            color: Colors.orangeAccent
+          ),
+        )
+      ),
      debugShowCheckedModeBanner: false,
      home:FirebaseAuth.instance.currentUser != null && 
      FirebaseAuth.instance.currentUser!.emailVerified ? Home(): Login(),
@@ -47,6 +61,7 @@ class _MyAppState extends State<MyApp> {
     "signup" : (context) => Signup(),
     "login" : (context) => Login(),
     "home" : (context) => Home(),
+    "add_category" : (context) => AddCategory(),
 
   },
     );
