@@ -14,22 +14,40 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-
+  List<QueryDocumentSnapshot> allData = [];
   List<QueryDocumentSnapshot> data = [];
   
   bool isLoading = true;
+  String searchText = "";
 
   getData() async {
-  QuerySnapshot querySnapshot= await FirebaseFirestore.instance.collection("categories").where("id", isEqualTo: FirebaseAuth.instance.currentUser!.uid).get();
-  ////only for Test
+  QuerySnapshot querySnapshot = await FirebaseFirestore.instance
+      .collection("categories")
+      .where("id", isEqualTo: FirebaseAuth.instance.currentUser!.uid)
+      .get();
+
+  // للتجربة
   await Future.delayed(Duration(seconds: 1));
-  ////only for Test
-  data.addAll(querySnapshot.docs);
-  isLoading = false;
+
+  allData = List.from(querySnapshot.docs); // أهم تعديل
+  data = List.from(allData); // نعرض كل البيانات مبدئيًا
   setState(() {
-    
+    isLoading = false;
   });
+}
+
+
+ void filterData(String query) {
+    List<QueryDocumentSnapshot> filtered = allData.where((doc) {
+      String name = doc['name'].toString().toLowerCase();
+      return name.contains(query.toLowerCase());
+    }).toList();
+
+    setState(() {
+      data = filtered;
+    });
   }
+
 
   @override
   void initState() {
@@ -47,7 +65,18 @@ class _HomeState extends State<Home> {
       child: Icon(Icons.add, color: Colors.white,),
       ),
       appBar: AppBar(
-        title: Text('Home'),
+        title: TextField(
+          decoration: InputDecoration(
+            hintText: 'Search categories...',
+            border: InputBorder.none,
+            hintStyle: TextStyle(color: Colors.grey),
+          ),
+          style: TextStyle(color: Colors.black),
+          onChanged: (val) {
+            searchText = val;
+            filterData(searchText);
+          },
+        ),
         actions: [
           IconButton(onPressed: () async{
             GoogleSignIn googleSignIn = GoogleSignIn();

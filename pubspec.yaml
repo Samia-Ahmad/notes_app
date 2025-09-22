@@ -23,6 +23,7 @@ dependencies:
   firebase_messaging: ^15.1.0  
   firebase_storage: ^12.4.10
   google_sign_in: ^6.3.0
+  firebase_app_check: ^0.3.2+10
 
 
   # The following adds the Cupertino Icons font to your application.
@@ -30,6 +31,10 @@ dependencies:
   cupertino_icons: ^1.0.8
   awesome_dialog: ^3.2.1
   flutter_svg: ^2.0.9
+  image_picker: ^1.1.2
+  path: ^1.9.1
+  path_provider: ^2.0.15
+  
 
 dev_dependencies:
   flutter_test:
